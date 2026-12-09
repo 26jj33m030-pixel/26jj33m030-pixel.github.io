@@ -6,14 +6,14 @@
 .entry-screen:before{content:"";position:absolute;z-index:-1;inset:auto -8% 0;height:45%;background:linear-gradient(155deg,transparent 0 48%,#d4c39f 49% 51%,transparent 52%),repeating-linear-gradient(90deg,#aa9775 0 12%,#bba888 12% 24%);transform:perspective(500px) rotateX(58deg);transform-origin:bottom;opacity:.7}
 .entry-sky{position:absolute;inset:0 0 42%;background:linear-gradient(180deg,#c9d1c1,#e4dec9)}
 .entry-storefront{position:absolute;left:50%;bottom:9%;width:min(720px,82vw);height:min(650px,78vh);transform:translateX(-50%);border:14px solid #d3c2a1;border-radius:8px 8px 2px 2px;background:#66543d;box-shadow:0 22px 45px #3e34295c, inset 0 0 0 3px #8b7957}
-.entry-sign{position:absolute;z-index:5;left:50%;top:-67px;display:flex;flex-direction:column;align-items:center;width:78%;height:58px;padding-top:6px;transform:translateX(-50%);border:1px solid #f1d0aa;border-radius:3px;background:linear-gradient(135deg,#b94b34,#943927);color:#fff4df;box-shadow:0 8px 16px #50392838,0 0 18px #f08a4f26,inset 0 0 0 3px #762e22;font:700 24px "Gowun Batang",serif;letter-spacing:.5px}
-.entry-sign:before,.entry-sign:after{content:"";position:absolute;top:50%;width:28px;height:1px;background:#f2cfaa88}
+.entry-sign{position:absolute;z-index:5;left:50%;top:-67px;display:flex;flex-direction:column;align-items:center;width:78%;height:58px;padding-top:6px;transform:translateX(-50%);border:3px solid #ffe34d;border-radius:4px;background:linear-gradient(135deg,#ff6a00,#ff9d00 55%,#ed4b00);color:#fffdf2;box-shadow:0 10px 20px #50392855,0 0 24px #ffae00aa,inset 0 0 0 3px #d94a00;font:700 25px "Gowun Batang",serif;letter-spacing:1px;text-shadow:0 2px 0 #a53600,0 0 10px #fff3}
+.entry-sign:before,.entry-sign:after{content:"";position:absolute;top:50%;width:28px;height:3px;border-radius:3px;background:#fff04f;box-shadow:0 0 8px #fff7}
 .entry-sign:before{left:18px}.entry-sign:after{right:18px}
 .entry-sign span{text-shadow:0 2px 8px #fff4}
-.entry-sign small{margin-top:1px;color:#f2d4b5;font:8px "DM Mono",monospace;letter-spacing:2.4px}
-.entry-awning{position:absolute;z-index:4;left:-5%;top:38px;width:110%;height:68px;display:flex;overflow:hidden;transform:perspective(500px) rotateX(-4deg);transform-origin:top;border:2px solid #3f382f;border-bottom:0;border-radius:5px 5px 2px 2px;background:#2f302a;box-shadow:0 9px 14px #3a2c2042}
-.entry-awning i{flex:1;border-right:1px solid #6d6b5c;border-radius:0 0 9px 9px;background:linear-gradient(180deg,#34372f 0 72%,#252822 73% 100%)}
-.entry-awning i:nth-child(even){background:linear-gradient(180deg,#46483d 0 72%,#30322b 73% 100%)}
+.entry-sign small{margin-top:1px;color:#fff7c2;font:8px "DM Mono",monospace;letter-spacing:2.8px}
+.entry-awning{position:absolute;z-index:4;left:-5%;top:38px;width:110%;height:68px;display:flex;overflow:hidden;transform:perspective(500px) rotateX(-4deg);transform-origin:top;border:3px solid #ffde3d;border-bottom:0;border-radius:5px 5px 2px 2px;background:#ff6a00;box-shadow:0 10px 18px #4a2d1d55,0 0 16px #ff900055}
+.entry-awning i{flex:1;border-right:2px solid #ffef83;border-radius:0 0 9px 9px;background:linear-gradient(180deg,#ff8400 0 72%,#d94a00 73% 100%)}
+.entry-awning i:nth-child(even){background:linear-gradient(180deg,#ffe35d 0 72%,#efb300 73% 100%)}
 .entry-window{position:absolute;z-index:2;top:126px;width:27%;height:220px;border:8px solid #262720;background:linear-gradient(135deg,#d7d1b8,#9da891);box-shadow:inset 0 0 38px #fff7,0 8px 18px #2d251d30;opacity:.96}
 .entry-window:after{content:"";position:absolute;left:50%;top:0;width:5px;height:100%;background:#76654b;transform:translateX(-50%)}
 .entry-window span{position:absolute;z-index:2;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);color:#7d3a2d;font:700 23px "Gowun Batang",serif;letter-spacing:1px;text-shadow:0 1px #fff}
@@ -79,3 +79,46 @@ body.entry-active{overflow:hidden}
   .entry-finger{left:-38px;width:70px}
 }
 @media(prefers-reduced-motion:reduce){.entry-screen,.entry-door,.entry-storefront,.entry-hand,.entry-screen.is-entering:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.entry-screen{background:linear-gradient(180deg,#ffd18a 0 58%,#d66a17 58% 62%,#f39b32 62% 100%)}
+.entry-screen:before{background:linear-gradient(155deg,transparent 0 48%,#ffc166 49% 51%,transparent 52%),repeating-linear-gradient(90deg,#ef8d28 0 12%,#ffad45 12% 24%)}
+.entry-sky{background:linear-gradient(180deg,#ffc975,#ffe1a6)}
+.entry-storefront{border-color:#ffad35;background:#c84d18;box-shadow:0 22px 45px #74320b55,inset 0 0 0 3px #ffb24a}
+.entry-sign{border-color:#fff07a;background:linear-gradient(135deg,#ff5d00,#ff9200 58%,#ff6500);color:#fffef1;box-shadow:0 10px 20px #73320b55,0 0 26px #ffae00aa,inset 0 0 0 3px #e23a00}
+.entry-sign small{color:#fff4b3}
+.entry-awning{border-color:#ffcb3c;background:#ff6a00;box-shadow:0 10px 18px #70320a55,0 0 16px #ff900055}
+.entry-awning i{border-right-color:#fff28a;background:linear-gradient(180deg,#ff8500 0 72%,#df4d00 73% 100%)}
+.entry-awning i:nth-child(even){background:linear-gradient(180deg,#ffe04a 0 72%,#f3ad18 73% 100%)}
+.entry-window{border-color:#d95c16;background:linear-gradient(135deg,#ffc66d,#f58b32);box-shadow:inset 0 0 38px #fff8,0 8px 18px #74320b45}
+.entry-window:after{background:#b94b16}
+.entry-window span{color:#fff3dc;text-shadow:0 2px 4px #a83b12}
+.entry-door-frame{border-color:#a94816;box-shadow:0 0 0 5px #ffac42,inset 0 0 0 3px #75330f}
+.entry-door{border-color:#e66b1f;background:linear-gradient(145deg,#ff983d,#c94e16);box-shadow:12px 8px 18px #74320b66}
+.door-glass{border-color:#9a3d12;background:linear-gradient(135deg,#ffd58a,#ff8f35 58%,#ffbc55);box-shadow:inset 0 0 24px #fff8}
+.door-panel{border-color:#a94416;background:#e66b1f}
+.door-seal{border-color:#ffcf58;background:#ff6a00;color:#fff9e9}
+.door-handle{border-color:#9a4216;background:linear-gradient(90deg,#f0a21f,#ffe477,#ca7317)}
+.entry-inside{background:linear-gradient(180deg,#7b3214 0 45%,#f4a13a 46% 100%)}
+.inside-light{background:#ffe36a;filter:blur(18px)}
+.inside-counter{border-color:#a84a18;background:linear-gradient(180deg,#f8b64f,#d87622)}
+.inside-pot{background:#8f3512;box-shadow:0 -10px 20px #ffad3d66}
+
+.entry-screen{background:linear-gradient(180deg,#b8c2ac 0 58%,#5e4a38 58% 62%,#d6b98a 62% 100%)}
+.entry-screen:before{background:linear-gradient(155deg,transparent 0 48%,#eee0bd 49% 51%,transparent 52%),repeating-linear-gradient(90deg,#c5ae82 0 12%,#e3cfaa 12% 24%)}
+.entry-sky{background:linear-gradient(180deg,#cbd3c1,#ede1c2)}
+.entry-storefront{border-color:#d6c29a;background:#5a4a3a;box-shadow:0 22px 45px #3e342955,inset 0 0 0 3px #f0dfbd}
+.entry-awning{border-color:#5a4937;background:#5d713f}
+.entry-awning i{border-right-color:#f3dfb5;background:linear-gradient(180deg,#ff7a24 0 72%,#cf4f1b 73% 100%)}
+.entry-awning i:nth-child(even){background:linear-gradient(180deg,#f4edda 0 72%,#ddd1b4 73% 100%)}
+.entry-window{border-color:#4d4a3a;background:linear-gradient(135deg,#f2ddbb,#93a277);box-shadow:inset 0 0 38px #fff8,0 8px 18px #40332945}
+.entry-window:after{background:#5d5745}
+.entry-window span{color:#4d3e31;text-shadow:0 1px #fff7}
+.entry-door-frame{border-color:#4f4031;box-shadow:0 0 0 5px #cbb58a,inset 0 0 0 3px #302821}
+.entry-door{border-color:#6d5038;background:linear-gradient(145deg,#a94d38,#74372b);box-shadow:12px 8px 18px #3d30255c}
+.door-glass{border-color:#4f4938;background:linear-gradient(135deg,#aebba2,#e7d6b1 58%,#7f936f);box-shadow:inset 0 0 24px #fff8}
+.door-panel{border-color:#60432f;background:#8d4a34}
+.door-seal{border-color:#f0b26f;background:#df6625;color:#fff9e9}
+.door-handle{border-color:#5b4328;background:linear-gradient(90deg,#a78743,#d1b96f,#87682d)}
+.entry-inside{background:linear-gradient(180deg,#49372c 0 45%,#a88453 46% 100%)}
+.inside-light{background:#ffe7a0}
+.inside-counter{border-color:#60452f;background:linear-gradient(180deg,#d2ad70,#80613e)}
