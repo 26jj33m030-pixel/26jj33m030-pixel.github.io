@@ -53,6 +53,7 @@ const sidePlateFood = document.querySelector('#side-plate-food');
 const emptyBowl = document.querySelector('#empty-bowl');
 const toast = document.querySelector('#toast');
 const completionScreen = document.querySelector('#completion-screen');
+const completionBowl = document.querySelector('#completion-bowl');
 const completionBowlFood = document.querySelector('#completion-bowl-food');
 const completionSidePlate = document.querySelector('#completion-side-plate');
 const completionSideFood = document.querySelector('#completion-side-food');
@@ -264,32 +265,41 @@ function showCompletion() {
   completionScreen.showModal();
 }
 
-function eatOneBite() {
-  const bowlPiece = completionBowlFood.lastElementChild;
-  if (bowlPiece) {
-    const item = ingredients.find((ingredient) => ingredient.name === bowlPiece.title);
-    bowlPiece.remove();
-    if (item) {
-      const pieceCount = (selectedPieceCounts.get(item.id) || 0) - 1;
-      if (pieceCount <= 0) selectedPieceCounts.delete(item.id);
-      else selectedPieceCounts.set(item.id, pieceCount);
-      const livePiece = [...bowlFood.children].reverse().find((piece) => piece.title === item.name);
-      livePiece?.remove();
-    }
-  } else {
-    const sidePiece = completionSideFood.lastElementChild;
-    if (!sidePiece) return;
-    const item = sideDishes.find((dish) => dish.name === sidePiece.title);
-    sidePiece.remove();
-    if (item) {
-      const quantity = selectedSides.get(item.id) || 0;
-      if (quantity <= 1) selectedSides.delete(item.id);
-      else selectedSides.set(item.id, quantity - 1);
-      renderSideDishes();
-      renderSidePlate([...selectedSides.entries()]);
-      document.querySelector('#side-count').textContent = [...selectedSides.values()].reduce((sum, value) => sum + value, 0);
+function eatOneBite(source = 'all') {
+  let atePiece = false;
+  if (source !== 'side') {
+    const bowlPiece = completionBowlFood.lastElementChild;
+    if (bowlPiece) {
+      const item = ingredients.find((ingredient) => ingredient.name === bowlPiece.title);
+      bowlPiece.remove();
+      atePiece = true;
+      if (item) {
+        const pieceCount = (selectedPieceCounts.get(item.id) || 0) - 1;
+        if (pieceCount <= 0) selectedPieceCounts.delete(item.id);
+        else selectedPieceCounts.set(item.id, pieceCount);
+        const livePiece = [...bowlFood.children].reverse().find((piece) => piece.title === item.name);
+        livePiece?.remove();
+      }
     }
   }
+  if (!atePiece && source !== 'bowl') {
+    const sidePiece = completionSideFood.lastElementChild;
+    if (sidePiece) {
+      const item = sideDishes.find((dish) => dish.name === sidePiece.title);
+      sidePiece.remove();
+      atePiece = true;
+      if (item) {
+        const quantity = selectedSides.get(item.id) || 0;
+        if (quantity <= 1) selectedSides.delete(item.id);
+        else selectedSides.set(item.id, quantity - 1);
+        renderSideDishes();
+        renderSidePlate([...selectedSides.entries()]);
+        document.querySelector('#side-count').textContent = [...selectedSides.values()].reduce((sum, value) => sum + value, 0);
+      }
+      if (completionSideFood.children.length === 0) completionSidePlate.hidden = true;
+    }
+  }
+  if (!atePiece) return;
   const remainingBites = completionBowlFood.children.length + completionSideFood.children.length;
   const biteButton = document.querySelector('#completion-done');
   completionBiteCount.textContent = remainingBites > 0 ? `한입씩 먹어 보세요 · ${remainingBites}개 남음` : '깔끔하게 한 그릇 비웠어요!';
@@ -447,6 +457,17 @@ document.querySelector('#payment-button').addEventListener('click', () => {
   }, 900);
 });
 document.querySelector('#completion-done').addEventListener('click', eatOneBite);
+completionBowl.addEventListener('click', () => eatOneBite('bowl'));
+completionSidePlate.addEventListener('click', () => eatOneBite('side'));
+
+function activatePlateWithKeyboard(event, source) {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  eatOneBite(source);
+}
+
+completionBowl.addEventListener('keydown', (event) => activatePlateWithKeyboard(event, 'bowl'));
+completionSidePlate.addEventListener('keydown', (event) => activatePlateWithKeyboard(event, 'side'));
 stirButton.addEventListener('click', () => {
   if (!scene.classList.contains('is-cooking')) return;
   window.clearTimeout(stirTimer);
