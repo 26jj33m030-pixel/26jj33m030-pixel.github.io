@@ -59,6 +59,10 @@ const completionSidePlate = document.querySelector('#completion-side-plate');
 const completionSideFood = document.querySelector('#completion-side-food');
 const stirButton = document.querySelector('#stir-button');
 const completionBiteCount = document.querySelector('#completion-bite-count');
+const cookingScreen = document.querySelector('#cooking-screen');
+const cookingFood = document.querySelector('#cooking-food');
+const cookingSidePlate = document.querySelector('#cooking-side-plate');
+const cookingSideFood = document.querySelector('#cooking-side-food');
 const entryScreen = document.querySelector('#entry-screen');
 const entryDoor = document.querySelector('#entry-door');
 const entryOpenButton = document.querySelector('#entry-open-button');
@@ -74,6 +78,7 @@ let spice = 2;
 let toastTimer;
 let cookTimer;
 let stirTimer;
+let cookingCountdownTimer;
 let entryStarted = false;
 let bowlHeld = false;
 let checkoutSnapshot = [];
@@ -225,11 +230,20 @@ function renderBowl() {
 function renderSidePlate(sideEntries) {
   sidePlate.hidden = sideEntries.length === 0;
   scene.classList.toggle('has-sides', sideEntries.length > 0);
-  const slots = [[25, 30], [50, 20], [75, 31], [35, 67], [68, 66]];
-  sidePlateFood.innerHTML = sideEntries.map(([id, quantity], index) => {
-    const item = sideDishes.find((dish) => dish.id === id);
-    const [left, top] = slots[index % slots.length];
-    return `<span class="side-plate-piece" style="--plate-left:${left}%;--plate-top:${top}%" title="${item.name}">${item.emoji}${quantity > 1 ? `<small>×${quantity}</small>` : ''}</span>`;
+  const pieces = sideEntries.flatMap(([id, quantity]) =>
+    Array.from({ length: quantity }, () => sideDishes.find((dish) => dish.id === id))
+  );
+  const slots = pieces.map((_, index) => {
+    const count = pieces.length;
+    if (count === 1) return [50, 50];
+    const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
+    const radiusX = count <= 4 ? 28 : 34;
+    const radiusY = count <= 4 ? 25 : 31;
+    return [50 + Math.cos(angle) * radiusX, 50 + Math.sin(angle) * radiusY];
+  });
+  sidePlateFood.innerHTML = pieces.map((item, index) => {
+    const [left, top] = slots[index];
+    return `<span class="side-plate-piece" style="--plate-left:${left}%;--plate-top:${top}%" title="${item.name}">${item.emoji}</span>`;
   }).join('');
 }
 
@@ -491,6 +505,8 @@ document.querySelector('#completion-reset').addEventListener('click', () => {
 document.querySelector('#reset-button').addEventListener('click', () => {
   window.clearTimeout(cookTimer);
   window.clearTimeout(stirTimer);
+  window.clearInterval(cookingCountdownTimer);
+  if (cookingScreen.open) cookingScreen.close();
   if (completionScreen.open) completionScreen.close();
   completionScreen.classList.remove('is-served');
   selected.clear();
@@ -506,6 +522,28 @@ document.querySelector('#reset-button').addEventListener('click', () => {
   showToast('그릇과 사이드 주문을 비웠어요.');
 });
 
+function startCookingDisplay() {
+  cookingFood.innerHTML = bowlFood.innerHTML;
+  cookingSideFood.innerHTML = sidePlateFood.innerHTML;
+  cookingSidePlate.hidden = selectedSides.size === 0;
+  document.querySelector('#cooking-soup').style.setProperty('--cooking-broth', brothColors[broth]);
+  const brothNames = { bone: '사골', mushroom: '버섯', mala: '마라' };
+  document.querySelector('#cooking-flavor').textContent = selected.size > 0
+    ? `${brothNames[broth]} 육수 · ${spiceNames[spice]}`
+    : '사이드 메뉴 준비 중';
+  document.querySelector('#cooking-countdown').textContent = '9초';
+  document.querySelector('#cooking-progress-bar').style.width = '0%';
+  cookingScreen.showModal();
+
+  let remaining = 9;
+  window.clearInterval(cookingCountdownTimer);
+  cookingCountdownTimer = window.setInterval(() => {
+    remaining -= 1;
+    document.querySelector('#cooking-countdown').textContent = `${Math.max(0, remaining)}초`;
+    document.querySelector('#cooking-progress-bar').style.width = `${((9 - remaining) / 9) * 100}%`;
+  }, 1000);
+}
+
 document.querySelector('#order-button').addEventListener('click', () => {
   if (selected.size === 0 && selectedSides.size === 0) {
     showToast('먼저 재료나 사이드 메뉴를 골라 주세요.');
@@ -519,21 +557,26 @@ document.querySelector('#order-button').addEventListener('click', () => {
   scene.classList.add('is-cooking');
   if (selected.size === 0) scene.classList.add('is-side-order');
   sceneStatus.textContent = selected.size > 0 ? '불 올리고 끓이는 중' : '사이드 메뉴 준비 중';
+  startCookingDisplay();
   cookTimer = window.setTimeout(() => {
     if (selected.size === 0 && selectedSides.size === 0) return;
+    window.clearInterval(cookingCountdownTimer);
+    document.querySelector('#cooking-countdown').textContent = '0초';
+    document.querySelector('#cooking-progress-bar').style.width = '100%';
+    if (cookingScreen.open) cookingScreen.close();
     scene.classList.remove('is-cooking', 'is-stirring');
     stirButton.classList.remove('is-active');
     stirButton.setAttribute('aria-pressed', 'false');
     scene.classList.add('is-ready');
     sceneStatus.textContent = '완성! 맛있게 드세요';
     showCompletion();
-  }, selected.size > 0 ? 3200 : 1400);
+  }, 9000);
   const brothNames = { bone: '사골', mushroom: '버섯', mala: '마라' };
   const ingredientTotal = [...selected.entries()].reduce((sum, [id, quantity]) => sum + ingredients.find((item) => item.id === id).price * quantity, 0);
   const sideTotal = [...selectedSides.entries()].reduce((sum, [id, quantity]) => sum + sideDishes.find((item) => item.id === id).price * quantity, 0);
   const orderName = selected.size > 0 ? `${brothNames[broth]} 육수 · ${spiceNames[spice]} 마라탕` : '사이드 메뉴';
   const sideNote = selectedSides.size > 0 ? ` · 사이드 ${selectedSides.size}종` : '';
-  showToast(`${orderName}${sideNote} 준비 완료! ${(ingredientTotal + sideTotal).toLocaleString()}원`);
+  showToast(`${orderName}${sideNote} 끓이는 중 · ${(ingredientTotal + sideTotal).toLocaleString()}원`);
 });
 
 function enterShop() {

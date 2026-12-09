@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="malatang-cook.css">
   <link rel="stylesheet" href="malatang-entry.css">
   <link rel="stylesheet" href="malatang-table.css">
+  <link rel="stylesheet" href="malatang-cooking.css">
 </head>
 <body>
   <div class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title">
@@ -168,6 +169,26 @@
         <div class="completion-items" id="completion-items"></div>
         <div class="completion-total"><span>총 주문 금액</span><strong><span id="completion-total">0</span><small>원</small></strong></div>
         <div class="completion-actions"><button class="completion-reset" id="completion-reset" type="button">새로 담기</button><button class="completion-done" id="completion-done" type="button">한입 먹기</button></div>
+      </div>
+    </dialog>
+    <dialog class="cooking-screen" id="cooking-screen" aria-labelledby="cooking-title">
+      <div class="cooking-screen-card">
+        <div class="cooking-screen-topline"><span>CHEF'S KITCHEN</span><strong id="cooking-countdown">9초</strong></div>
+        <div class="cooking-screen-heading"><p>마라 한 그릇</p><h2 id="cooking-title">보글보글 끓이는 중</h2></div>
+        <div class="cooking-hotpot" aria-hidden="true">
+          <div class="cooking-steam steam-a"></div><div class="cooking-steam steam-b"></div><div class="cooking-steam steam-c"></div>
+          <div class="cooking-burner"><i></i><i></i><i></i></div>
+          <div class="cooking-pot-shadow"></div>
+          <div class="cooking-pot">
+            <div class="cooking-soup" id="cooking-soup">
+              <div class="cooking-bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="cooking-food" id="cooking-food"></div>
+            </div>
+          </div>
+          <div class="cooking-side-plate" id="cooking-side-plate" hidden><div id="cooking-side-food"></div></div>
+        </div>
+        <div class="cooking-progress"><span id="cooking-progress-bar"></span></div>
+        <p class="cooking-flavor" id="cooking-flavor">마라 육수 · 얼얼하게</p>
       </div>
     </dialog>
     <dialog class="side-screen" id="side-screen" aria-labelledby="side-title">
