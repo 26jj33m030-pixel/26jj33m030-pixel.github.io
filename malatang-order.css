@@ -1,6 +1,6 @@
 .cooking-scene.has-sides .bowl-rim{left:42%;width:228px;height:154px}
 .side-plate[hidden],.completion-side-plate[hidden]{display:none}
-.side-plate{position:absolute;z-index:5;top:17px;right:4px;width:92px;height:88px;border:5px solid #fffdf7;border-radius:50%;background:radial-gradient(ellipse at 42% 34%,#fff 0%,#faf8ed 58%,#e7ddc9 62%,#fff9ee 70%);box-shadow:0 4px 8px #49372135,inset 0 0 0 1px #cabd9f;transform:rotate(8deg);animation:plate-pop .55s cubic-bezier(.2,.8,.25,1.3) both}
+.side-plate{position:absolute;z-index:5;top:17px;right:-64px;width:92px;height:88px;border:5px solid #fffdf7;border-radius:50%;background:radial-gradient(ellipse at 42% 34%,#fff 0%,#faf8ed 58%,#e7ddc9 62%,#fff9ee 70%);box-shadow:0 4px 8px #49372135,inset 0 0 0 1px #cabd9f;transform:rotate(8deg);animation:plate-pop .55s cubic-bezier(.2,.8,.25,1.3) both}
 .side-plate:after{position:absolute;content:"";inset:8px;border:1px solid #d6c9ae;border-radius:50%;pointer-events:none}
 .side-plate-food{position:absolute;z-index:1;inset:9px}
 .side-plate-piece{position:absolute;left:var(--plate-left);top:var(--plate-top);display:grid;place-items:center;width:25px;height:25px;border:1px solid #fff9;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff9,#efd9b7);box-shadow:0 2px 3px #60442529;font-size:16px;transform:translate(-50%,-50%)}
@@ -21,7 +21,7 @@
 .completion-bowl:before{position:absolute;content:"";inset:9px;border-radius:50%;background:radial-gradient(ellipse at 30% 25%,color-mix(in srgb,var(--broth-color,#c94c32),white 33%),transparent 44%),radial-gradient(ellipse at 70% 73%,color-mix(in srgb,var(--broth-color,#c94c32),#651f19 21%),var(--broth-color,#c94c32));box-shadow:inset 0 4px 11px #401b1691}
 #completion-bowl-food{position:absolute;z-index:1;inset:14px;border-radius:50%;overflow:hidden}
 .completion-bowl .bowl-piece{width:40px;height:34px}
-.completion-side-plate{position:absolute;z-index:3;right:2px;top:2px;width:112px;height:105px;border:7px solid #fffdf7;border-radius:50%;background:radial-gradient(ellipse at 42% 34%,#fff 0%,#faf8ed 58%,#e7ddc9 62%,#fff9ee 70%);box-shadow:0 5px 9px #49372135,inset 0 0 0 1px #cabd9f;transform:rotate(8deg);animation:plate-pop .55s cubic-bezier(.2,.8,.25,1.3) both}
+.completion-side-plate{position:absolute;z-index:3;right:-58px;top:18px;width:112px;height:105px;border:7px solid #fffdf7;border-radius:50%;background:radial-gradient(ellipse at 42% 34%,#fff 0%,#faf8ed 58%,#e7ddc9 62%,#fff9ee 70%);box-shadow:0 5px 9px #49372135,inset 0 0 0 1px #cabd9f;transform:rotate(8deg);animation:plate-pop .55s cubic-bezier(.2,.8,.25,1.3) both}
 .completion-side-plate:after{position:absolute;content:"";inset:10px;border:1px solid #d6c9ae;border-radius:50%;pointer-events:none}
 #completion-side-food{position:absolute;z-index:1;inset:9px}
 .completion-side-plate .side-plate-piece{width:31px;height:31px;font-size:19px}
@@ -35,6 +35,6 @@
 .completion-reset{border:1px solid #dfd2bd;background:#fffaf2;color:#786b59}
 .completion-done{border:1px solid #b6422e;background:#bd4832;color:#fff9ed}
 @keyframes plate-pop{from{opacity:0;scale:.76}to{opacity:1;scale:1}}
-@media(max-width:650px){.cooking-scene.has-sides .bowl-rim{left:41%;width:210px;height:148px}.side-plate{top:21px;right:1px;width:78px;height:76px}.side-plate-piece{width:22px;height:22px;font-size:14px}.completion-card{padding:20px 19px}.completion-card h2{font-size:25px}.completion-plating{height:198px}.completion-bowl{top:16px;width:252px;height:164px}.completion-side-plate{right:-1px;width:91px;height:87px}.completion-side-plate .side-plate-piece{width:25px;height:25px;font-size:16px}}
+@media(max-width:650px){.cooking-scene.has-sides .bowl-rim{left:41%;width:210px;height:148px}.side-plate{top:21px;right:-28px;width:78px;height:76px}.side-plate-piece{width:22px;height:22px;font-size:14px}.completion-card{padding:20px 19px}.completion-card h2{font-size:25px}.completion-plating{height:198px}.completion-bowl{top:16px;width:252px;height:164px}.completion-side-plate{right:-24px;top:16px;width:91px;height:87px}.completion-side-plate .side-plate-piece{width:25px;height:25px;font-size:16px}}
 @media(max-width:370px){.cooking-scene.has-sides .bowl-rim{left:40%;width:194px;height:138px}.side-plate{width:70px;height:68px}.completion-bowl{width:224px;height:150px}.completion-side-plate{width:80px;height:77px}}
 @media(prefers-reduced-motion:reduce){.side-plate,.completion-side-plate{animation:none}}

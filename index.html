@@ -19,8 +19,43 @@
   <link rel="stylesheet" href="malatang-size.css">
   <link rel="stylesheet" href="malatang-play.css">
   <link rel="stylesheet" href="malatang-cook.css">
+  <link rel="stylesheet" href="malatang-entry.css">
+  <link rel="stylesheet" href="malatang-table.css">
 </head>
 <body>
+  <div class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <div class="entry-sky" aria-hidden="true"></div>
+    <div class="entry-storefront">
+      <div class="entry-sign"><span>마라 한 그릇</span><small>MALA TANG STUDIO</small></div>
+      <div class="entry-awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="entry-window entry-window-left" aria-hidden="true"><span>麻辣</span></div>
+      <div class="entry-window entry-window-right" aria-hidden="true"><span>오늘의 한 그릇</span></div>
+      <div class="entry-doorway">
+        <div class="entry-door-frame" aria-hidden="true"></div>
+        <button class="entry-door" id="entry-door" type="button" aria-label="가게 문 열고 들어가기">
+          <span class="door-glass" aria-hidden="true"><i></i></span>
+          <span class="door-panel" aria-hidden="true"></span>
+          <span class="door-seal" aria-hidden="true">麻</span>
+          <span class="door-handle" aria-hidden="true"></span>
+        </button>
+        <div class="entry-inside" aria-hidden="true">
+          <span class="inside-light"></span>
+          <span class="inside-counter"></span>
+          <span class="inside-pot"></span>
+        </div>
+      </div>
+    </div>
+    <div class="entry-hand" aria-hidden="true"><span class="entry-finger"></span></div>
+    <div class="entry-bowl" aria-hidden="true">
+      <span class="entry-bowl-steam"></span>
+      <span class="entry-bowl-soup"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="entry-bowl-rim"></span>
+    </div>
+    <div class="entry-copy">
+      <p id="entry-title">마라 한 그릇에 오신 것을 환영합니다</p>
+      <button class="entry-open-button" id="entry-open-button" type="button">문 열고 들어가기 <span>↗</span></button>
+    </div>
+  </div>
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="마라 한 그릇 처음으로">
@@ -28,6 +63,8 @@
         <span><span class="brand-name">마라 한 그릇</span><span class="brand-caption">MALA TANG STUDIO · SEOUL</span></span>
       </a>
       <div class="open-status"><span></span> 오늘도 영업 중 <span class="status-divider">·</span> 재료 신선도 100%</div>
+      <div class="wallet-balance" aria-label="현재 잔액"><small>내 잔액</small><strong><span id="wallet-balance">50,000</span>원</strong></div>
+      <button class="leave-shop" id="leave-shop" type="button" aria-label="가게 나가기"><span aria-hidden="true">↗</span> 가게 나가기</button>
       <a class="top-order" href="#my-bowl">내 그릇 <span id="header-count">0</span></a>
     </header>
 
@@ -47,13 +84,11 @@
           <div><p class="eyebrow">01 / PICK YOUR INGREDIENTS</p><h2 id="market-title">재료통에서 골라 담기</h2></div>
           <span class="weight-note"><span>⚖</span> 100g당 가격</span>
         </div>
-        <section class="side-menu" aria-labelledby="side-title">
-          <div class="section-heading side-heading">
-            <div><p class="eyebrow">A LITTLE EXTRA</p><h2 id="side-title">사이드 한 접시 <span id="side-count">0</span></h2></div>
-            <span class="weight-note">따로 곁들여요</span>
-          </div>
-          <div class="side-grid" id="side-grid" aria-label="사이드 메뉴"></div>
-        </section>
+        <button class="side-menu-entry" id="open-side-menu" type="button" aria-haspopup="dialog">
+          <span class="side-entry-icon" aria-hidden="true">🍽</span>
+          <span><small>A LITTLE EXTRA</small><strong>사이드 메뉴 담기</strong></span>
+          <b><span id="side-count">0</span> 접시 <i>›</i></b>
+        </button>
         <div class="category-tabs" role="group" aria-label="재료 종류">
           <button class="category-tab is-active" type="button" data-category="all" aria-pressed="true">전체 <span id="ingredient-total">29</span></button>
           <button class="category-tab" type="button" data-category="vegetable" aria-pressed="false">채소·버섯</button>
@@ -62,7 +97,7 @@
           <button class="category-tab" type="button" data-category="noodle" aria-pressed="false">면·두부</button>
         </div>
         <div class="ingredient-grid" id="ingredient-grid" aria-label="마라탕 재료"></div>
-        <div class="market-note"><span class="note-icon">↗</span><span>한 번 담으면 2~3조각씩 들어가요. 재료는 최대 13개 <strong id="ingredient-capacity" aria-live="polite">0 / 13개</strong></span></div>
+        <div class="market-note"><span class="note-icon">↗</span><span>한 번 담으면 2~3조각씩 들어가요. 재료는 최대 20개 <strong id="ingredient-capacity" aria-live="polite">0 / 20개</strong></span></div>
       </section>
 
       <aside class="kitchen" id="my-bowl" aria-label="나만의 마라탕 만들기">
@@ -120,6 +155,11 @@
         <h2 id="completion-title">내 취향 한 그릇,<br><em>완성!</em></h2>
         <p class="completion-note" id="completion-note">맛있게 드세요!</p>
         <div class="completion-plating">
+          <div class="table-steam table-steam-left" aria-hidden="true"></div>
+          <div class="table-steam table-steam-right" aria-hidden="true"></div>
+          <div class="table-napkin" aria-hidden="true"><i></i><i></i></div>
+          <div class="table-chopsticks" aria-hidden="true"><i></i><i></i></div>
+          <div class="table-spoon" aria-hidden="true"></div>
           <div class="completion-bowl"><div id="completion-bowl-food"></div></div>
           <div class="completion-side-plate" id="completion-side-plate" hidden><div id="completion-side-food"></div></div>
         </div>
@@ -128,6 +168,32 @@
         <div class="completion-items" id="completion-items"></div>
         <div class="completion-total"><span>총 주문 금액</span><strong><span id="completion-total">0</span><small>원</small></strong></div>
         <div class="completion-actions"><button class="completion-reset" id="completion-reset" type="button">새로 담기</button><button class="completion-done" id="completion-done" type="button">한입 먹기</button></div>
+      </div>
+    </dialog>
+    <dialog class="side-screen" id="side-screen" aria-labelledby="side-title">
+      <div class="side-screen-card">
+        <div class="side-screen-topline">
+          <div><p class="eyebrow">A LITTLE EXTRA</p><h2 id="side-title">사이드 메뉴</h2></div>
+          <button class="side-screen-close" id="side-screen-close" type="button" aria-label="사이드 메뉴 닫기">×</button>
+        </div>
+        <p class="side-screen-note">마라탕과 함께 먹을 사이드를 골라 담으세요.</p>
+        <div class="side-grid" id="side-grid" aria-label="사이드 메뉴"></div>
+        <div class="side-screen-footer">
+          <span>담은 사이드 <strong><span id="side-dialog-count">0</span> 접시</strong></span>
+          <button id="side-menu-done" type="button">담기 완료 <span>↗</span></button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="payment-screen" id="payment-screen" aria-labelledby="payment-title">
+      <div class="payment-card">
+        <p class="payment-kicker">MALA TANG STUDIO · CHECKOUT</p>
+        <div class="payment-check" aria-hidden="true">✓</div>
+        <h2 id="payment-title">한 그릇,<br><em>잘 먹었습니다.</em></h2>
+        <p class="payment-subtitle">완벽하게 비운 그릇입니다. 결제를 진행해 주세요.</p>
+        <div class="payment-items" id="payment-items"></div>
+        <div class="payment-total"><span>결제 금액</span><strong><span id="payment-total">0</span><small>원</small></strong></div>
+        <div class="payment-balance"><span>결제 후 잔액</span><strong><span id="payment-balance">50,000</span>원</strong></div>
+        <button class="payment-button" id="payment-button" type="button">결제하기 <span>↗</span></button>
       </div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -41,7 +41,7 @@ const sideDishes = [
 const brothColors = { bone: '#f2d9a8', mushroom: '#9a7651', mala: '#c94c32' };
 const spiceColors = ['#d3a56a', '#e58d4c', '#d86435', '#c63b2e', '#852b29'];
 const spiceNames = ['순한맛', '살짝 매콤', '얼얼하게', '화끈하게', '아주 맵게'];
-const MAX_BOWL_PIECES = 13;
+const MAX_BOWL_PIECES = 20;
 const grid = document.querySelector('#ingredient-grid');
 const sideGrid = document.querySelector('#side-grid');
 const pickedList = document.querySelector('#picked-list');
@@ -58,6 +58,11 @@ const completionSidePlate = document.querySelector('#completion-side-plate');
 const completionSideFood = document.querySelector('#completion-side-food');
 const stirButton = document.querySelector('#stir-button');
 const completionBiteCount = document.querySelector('#completion-bite-count');
+const entryScreen = document.querySelector('#entry-screen');
+const entryDoor = document.querySelector('#entry-door');
+const entryOpenButton = document.querySelector('#entry-open-button');
+const sideScreen = document.querySelector('#side-screen');
+const paymentScreen = document.querySelector('#payment-screen');
 const selected = new Map();
 const selectedPieceCounts = new Map();
 const scoopPieceHistory = new Map();
@@ -68,6 +73,11 @@ let spice = 2;
 let toastTimer;
 let cookTimer;
 let stirTimer;
+let entryStarted = false;
+let bowlHeld = false;
+let checkoutSnapshot = [];
+let checkoutTotal = 0;
+let walletBalance = Math.max(0, Number(localStorage.getItem('malatang-wallet') || 50000));
 
 function renderIngredients() {
   const visible = ingredients.filter((item) => category === 'all' || item.category === category);
@@ -108,6 +118,8 @@ function renderSideDishes() {
         <span class="side-add" aria-hidden="true">${quantity ? `×${quantity}` : '+'}</span>
       </button>`;
   }).join('');
+  document.querySelector('#side-dialog-count').textContent =
+    [...selectedSides.values()].reduce((sum, quantity) => sum + quantity, 0);
 }
 
 function showToast(message) {
@@ -224,6 +236,17 @@ function showCompletion() {
   const brothNames = { bone: '사골', mushroom: '버섯', mala: '마라' };
   const ingredientsInOrder = [...selected.keys()].map((id) => ingredients.find((item) => item.id === id).name);
   const sidesInOrder = [...selectedSides.keys()].map((id) => sideDishes.find((item) => item.id === id).name);
+  checkoutSnapshot = [
+    ...[...selected.entries()].map(([id, quantity]) => {
+      const item = ingredients.find((ingredient) => ingredient.id === id);
+      return { name: item.name, quantity, price: item.price * quantity };
+    }),
+    ...[...selectedSides.entries()].map(([id, quantity]) => {
+      const item = sideDishes.find((dish) => dish.id === id);
+      return { name: item.name, quantity, price: item.price * quantity };
+    })
+  ];
+  checkoutTotal = Number(String(document.querySelector('#total-price').textContent).replace(/,/g, ''));
   completionBowlFood.innerHTML = bowlFood.innerHTML;
   completionSideFood.innerHTML = sidePlateFood.innerHTML;
   completionSidePlate.hidden = selectedSides.size === 0;
@@ -237,6 +260,7 @@ function showCompletion() {
   completionBiteCount.textContent = `한입씩 먹어 보세요 · ${remainingBites}개 남음`;
   document.querySelector('#completion-done').disabled = remainingBites === 0;
   document.querySelector('#completion-done').textContent = '한입 먹기';
+  completionScreen.classList.add('is-served');
   completionScreen.showModal();
 }
 
@@ -274,8 +298,29 @@ function eatOneBite() {
     biteButton.textContent = '완그릇 성공!';
     document.querySelector('#completion-title').innerHTML = '맛있게 먹었다!<br><em>완그릇 성공</em>';
     document.querySelector('#completion-note').textContent = '다음 한 그릇도 내 취향대로 담아 보세요.';
+    window.setTimeout(showPayment, 700);
   }
   updateIngredientCapacity();
+}
+
+function showPayment() {
+  if (completionScreen.open) {
+    completionScreen.classList.remove('is-served');
+    completionScreen.close();
+  }
+  const paymentItems = document.querySelector('#payment-items');
+  paymentItems.innerHTML = checkoutSnapshot.map((item) =>
+    `<div class="payment-item"><span>${item.name} × ${item.quantity}</span><strong>${item.price.toLocaleString()}원</strong></div>`
+  ).join('');
+  document.querySelector('#payment-total').textContent = checkoutTotal.toLocaleString();
+  const remainingBalance = walletBalance - checkoutTotal;
+  document.querySelector('#payment-balance').textContent = Math.max(0, remainingBalance).toLocaleString();
+  const paymentButton = document.querySelector('#payment-button');
+  paymentButton.disabled = remainingBalance < 0;
+  paymentButton.innerHTML = remainingBalance < 0
+    ? '잔액이 부족합니다'
+    : '결제하기 <span>↗</span>';
+  document.querySelector('#payment-screen').showModal();
 }
 
 grid.addEventListener('click', (event) => {
@@ -375,7 +420,32 @@ document.querySelector('.spice-buttons').addEventListener('click', (event) => {
   });
 });
 
-document.querySelector('#completion-close').addEventListener('click', () => completionScreen.close());
+document.querySelector('#completion-close').addEventListener('click', () => {
+  completionScreen.classList.remove('is-served');
+  completionScreen.close();
+});
+document.querySelector('#open-side-menu').addEventListener('click', () => {
+  renderSideDishes();
+  sideScreen.showModal();
+});
+document.querySelector('#side-screen-close').addEventListener('click', () => sideScreen.close());
+document.querySelector('#side-menu-done').addEventListener('click', () => sideScreen.close());
+document.querySelector('#payment-button').addEventListener('click', () => {
+  const paymentButton = document.querySelector('#payment-button');
+  if (walletBalance < checkoutTotal) return;
+  walletBalance -= checkoutTotal;
+  localStorage.setItem('malatang-wallet', String(walletBalance));
+  document.querySelector('#wallet-balance').textContent = walletBalance.toLocaleString();
+  paymentButton.disabled = true;
+  paymentButton.innerHTML = '결제 완료 ✓';
+  showToast('결제가 완료되었습니다. 감사합니다!');
+  window.setTimeout(() => {
+    paymentScreen.close();
+    paymentButton.disabled = false;
+    paymentButton.innerHTML = '결제하기 <span>↗</span>';
+    document.querySelector('#reset-button').click();
+  }, 900);
+});
 document.querySelector('#completion-done').addEventListener('click', eatOneBite);
 stirButton.addEventListener('click', () => {
   if (!scene.classList.contains('is-cooking')) return;
@@ -392,6 +462,7 @@ stirButton.addEventListener('click', () => {
   }, 850);
 });
 document.querySelector('#completion-reset').addEventListener('click', () => {
+  completionScreen.classList.remove('is-served');
   completionScreen.close();
   document.querySelector('#reset-button').click();
 });
@@ -400,6 +471,7 @@ document.querySelector('#reset-button').addEventListener('click', () => {
   window.clearTimeout(cookTimer);
   window.clearTimeout(stirTimer);
   if (completionScreen.open) completionScreen.close();
+  completionScreen.classList.remove('is-served');
   selected.clear();
   selectedPieceCounts.clear();
   scoopPieceHistory.clear();
@@ -443,7 +515,71 @@ document.querySelector('#order-button').addEventListener('click', () => {
   showToast(`${orderName}${sideNote} 준비 완료! ${(ingredientTotal + sideTotal).toLocaleString()}원`);
 });
 
+function enterShop() {
+  if (entryStarted) return;
+  entryStarted = true;
+  entryScreen.classList.remove('is-leaving', 'is-inside', 'is-bowl-held', 'is-finished');
+  entryDoor.disabled = true;
+  entryOpenButton.disabled = true;
+  entryOpenButton.textContent = '문을 여는 중...';
+  entryScreen.classList.add('is-door-open');
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(() => {
+    entryScreen.classList.add('is-entering');
+  }, reducedMotion ? 50 : 950);
+
+  window.setTimeout(() => {
+    entryScreen.classList.remove('is-entering');
+    entryScreen.classList.add('is-inside');
+    entryOpenButton.disabled = false;
+    entryOpenButton.innerHTML = '마라탕 통 들기 <span>↗</span>';
+    entryOpenButton.setAttribute('aria-label', '마라탕 통 들기');
+    document.querySelector('#entry-title').textContent = '안으로 들어왔어요. 마라탕 통을 들어보세요.';
+  }, reducedMotion ? 150 : 2350);
+}
+
+function holdBowl() {
+  if (bowlHeld || !entryScreen.classList.contains('is-inside')) return;
+  bowlHeld = true;
+  entryOpenButton.disabled = true;
+  entryOpenButton.textContent = '통을 들었어요';
+  document.querySelector('#entry-title').textContent = '이제 재료를 골라 담아 보세요.';
+  entryScreen.classList.add('is-bowl-held');
+
+  window.setTimeout(() => {
+    entryScreen.classList.add('is-finished');
+    document.body.classList.remove('entry-active');
+    document.querySelector('.market').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 900);
+}
+
+function leaveShop() {
+  if (completionScreen.open) {
+    completionScreen.classList.remove('is-served');
+    completionScreen.close();
+  }
+  entryStarted = false;
+  bowlHeld = false;
+  entryScreen.className = 'entry-screen is-leaving';
+  entryDoor.disabled = false;
+  entryOpenButton.disabled = false;
+  entryOpenButton.innerHTML = '다시 들어가기 <span>↗</span>';
+  document.querySelector('#entry-title').textContent = '가게 문 앞까지 돌아왔어요.';
+  document.body.classList.add('entry-active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+entryDoor.addEventListener('click', enterShop);
+entryOpenButton.addEventListener('click', () => {
+  if (!entryStarted) enterShop();
+  else if (entryScreen.classList.contains('is-inside')) holdBowl();
+});
+document.querySelector('#leave-shop').addEventListener('click', leaveShop);
+
+document.body.classList.add('entry-active');
 scene.style.setProperty('--spice-color', spiceColors[spice]);
+document.querySelector('#wallet-balance').textContent = walletBalance.toLocaleString();
 renderIngredients();
 renderSideDishes();
 renderBowl();
