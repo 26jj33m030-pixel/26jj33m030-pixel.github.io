@@ -645,6 +645,7 @@ entryOpenButton.addEventListener('click', () => {
   else if (entryScreen.classList.contains('is-inside')) holdBowl();
 });
 document.querySelector('#leave-shop').addEventListener('click', leaveShop);
+document.querySelector('#entry-leave-shop').addEventListener('click', leaveShop);
 
 document.body.classList.add('entry-active');
 scene.style.setProperty('--spice-color', spiceColors[spice]);
