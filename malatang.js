@@ -559,6 +559,9 @@ function leaveShop() {
     completionScreen.classList.remove('is-served');
     completionScreen.close();
   }
+  walletBalance = 50000;
+  localStorage.setItem('malatang-wallet', String(walletBalance));
+  document.querySelector('#wallet-balance').textContent = walletBalance.toLocaleString();
   entryStarted = false;
   bowlHeld = false;
   entryScreen.className = 'entry-screen is-leaving';
