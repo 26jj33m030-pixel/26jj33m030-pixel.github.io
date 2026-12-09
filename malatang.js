@@ -467,7 +467,7 @@ document.querySelector('#payment-button').addEventListener('click', () => {
     paymentScreen.close();
     paymentButton.disabled = false;
     paymentButton.innerHTML = '결제하기 <span>↗</span>';
-    document.querySelector('#reset-button').click();
+    leaveShop();
   }, 900);
 });
 document.querySelector('#completion-done').addEventListener('click', eatOneBite);
