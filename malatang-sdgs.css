@@ -1,0 +1,8 @@
+.sdg-badges{position:absolute;z-index:3;right:11.5%;top:20px;display:flex;gap:7px}
+.sdg-badge{display:grid;grid-template-columns:29px 58px;align-items:center;width:87px;height:38px;border:1px solid #fff9;border-radius:4px;color:white;box-shadow:0 5px 12px #4a3a2526;overflow:hidden;font-family:"Gowun Dodum",sans-serif}
+.sdg-badge strong{display:grid;place-items:center;height:100%;border-right:1px solid #fff7;font:700 17px "DM Mono",monospace}
+.sdg-badge span{padding:0 6px;font-size:8px;line-height:1.15}
+.sdg-12{background:#bf8b2e}
+.sdg-2{background:#dda63a}
+@media(max-width:900px){.sdg-badges{right:14%;top:14px}.sdg-badge{grid-template-columns:27px 54px;width:81px;height:36px}.sdg-badge span{font-size:7px}}
+@media(max-width:650px){.sdg-badges{right:7px;top:72px;gap:5px}.sdg-badge{grid-template-columns:23px 46px;width:69px;height:32px}.sdg-badge strong{font-size:14px}.sdg-badge span{padding:0 4px;font-size:6.5px}.welcome-stamp{right:3px;top:20px}}
