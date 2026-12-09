@@ -616,7 +616,7 @@ function holdBowl() {
   window.setTimeout(() => {
     entryScreen.classList.add('is-finished');
     document.body.classList.remove('entry-active');
-    document.querySelector('.market').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 900);
 }
 
