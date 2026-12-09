@@ -6,14 +6,17 @@
 .entry-screen:before{content:"";position:absolute;z-index:-1;inset:auto -8% 0;height:45%;background:linear-gradient(155deg,transparent 0 48%,#d4c39f 49% 51%,transparent 52%),repeating-linear-gradient(90deg,#aa9775 0 12%,#bba888 12% 24%);transform:perspective(500px) rotateX(58deg);transform-origin:bottom;opacity:.7}
 .entry-sky{position:absolute;inset:0 0 42%;background:linear-gradient(180deg,#c9d1c1,#e4dec9)}
 .entry-storefront{position:absolute;left:50%;bottom:9%;width:min(720px,82vw);height:min(650px,78vh);transform:translateX(-50%);border:14px solid #d3c2a1;border-radius:8px 8px 2px 2px;background:#66543d;box-shadow:0 22px 45px #3e34295c, inset 0 0 0 3px #8b7957}
-.entry-sign{position:absolute;z-index:5;left:50%;top:-67px;display:flex;flex-direction:column;align-items:center;width:78%;height:58px;padding-top:7px;transform:translateX(-50%);border:2px solid #4b3a2a;border-radius:3px;background:#b94b34;color:#fff3df;box-shadow:0 7px 12px #50392838;font:700 24px "Gowun Batang",serif}
-.entry-sign small{margin-top:2px;font:8px "DM Mono",monospace;letter-spacing:2px}
-.entry-awning{position:absolute;z-index:4;left:-5%;top:38px;width:110%;height:74px;display:flex;overflow:hidden;transform:perspective(500px) rotateX(-4deg);transform-origin:top;border:3px solid #765842;border-bottom:0;border-radius:4px 4px 0 0;background:#aa4936}
-.entry-awning i{flex:1;border-right:1px solid #dfb9a0;border-radius:0 0 50% 50%;background:linear-gradient(180deg,#ba4b37 0 67%,#9e3d30 68% 100%)}
-.entry-awning i:nth-child(even){background:linear-gradient(180deg,#d8ccaa 0 67%,#bdb08f 68% 100%)}
-.entry-window{position:absolute;z-index:2;top:126px;width:27%;height:220px;border:10px solid #6d5a43;background:linear-gradient(135deg,#e8dfc5,#aeb69e);box-shadow:inset 0 0 40px #fff9,0 7px 18px #2d251d30;opacity:.94}
+.entry-sign{position:absolute;z-index:5;left:50%;top:-67px;display:flex;flex-direction:column;align-items:center;width:78%;height:58px;padding-top:6px;transform:translateX(-50%);border:1px solid #f1d0aa;border-radius:3px;background:linear-gradient(135deg,#b94b34,#943927);color:#fff4df;box-shadow:0 8px 16px #50392838,0 0 18px #f08a4f26,inset 0 0 0 3px #762e22;font:700 24px "Gowun Batang",serif;letter-spacing:.5px}
+.entry-sign:before,.entry-sign:after{content:"";position:absolute;top:50%;width:28px;height:1px;background:#f2cfaa88}
+.entry-sign:before{left:18px}.entry-sign:after{right:18px}
+.entry-sign span{text-shadow:0 2px 8px #fff4}
+.entry-sign small{margin-top:1px;color:#f2d4b5;font:8px "DM Mono",monospace;letter-spacing:2.4px}
+.entry-awning{position:absolute;z-index:4;left:-5%;top:38px;width:110%;height:68px;display:flex;overflow:hidden;transform:perspective(500px) rotateX(-4deg);transform-origin:top;border:2px solid #3f382f;border-bottom:0;border-radius:5px 5px 2px 2px;background:#2f302a;box-shadow:0 9px 14px #3a2c2042}
+.entry-awning i{flex:1;border-right:1px solid #6d6b5c;border-radius:0 0 9px 9px;background:linear-gradient(180deg,#34372f 0 72%,#252822 73% 100%)}
+.entry-awning i:nth-child(even){background:linear-gradient(180deg,#46483d 0 72%,#30322b 73% 100%)}
+.entry-window{position:absolute;z-index:2;top:126px;width:27%;height:220px;border:8px solid #262720;background:linear-gradient(135deg,#d7d1b8,#9da891);box-shadow:inset 0 0 38px #fff7,0 8px 18px #2d251d30;opacity:.96}
 .entry-window:after{content:"";position:absolute;left:50%;top:0;width:5px;height:100%;background:#76654b;transform:translateX(-50%)}
-.entry-window span{position:absolute;z-index:2;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%) rotate(-4deg);color:#7d3a2d;font:700 24px "Gowun Batang",serif;text-shadow:0 1px #fff}
+.entry-window span{position:absolute;z-index:2;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);color:#7d3a2d;font:700 23px "Gowun Batang",serif;letter-spacing:1px;text-shadow:0 1px #fff}
 .entry-window-left{left:6%}.entry-window-right{right:6%}.entry-window-right span{font-size:14px;writing-mode:vertical-rl}
 .entry-doorway{position:absolute;z-index:3;left:50%;bottom:0;width:38%;height:398px;transform:translateX(-50%);overflow:visible;perspective:900px}
 .entry-door-frame{position:absolute;inset:-10px -12px 0;border:16px solid #4e3e2e;border-bottom:0;border-radius:5px 5px 0 0;box-shadow:0 0 0 5px #c0ad87,inset 0 0 0 3px #2e261f}
