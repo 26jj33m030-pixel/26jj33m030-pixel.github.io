@@ -524,8 +524,8 @@ document.querySelector('#reset-button').addEventListener('click', () => {
 
 function startCookingDisplay() {
   cookingFood.innerHTML = bowlFood.innerHTML;
-  cookingSideFood.innerHTML = sidePlateFood.innerHTML;
-  cookingSidePlate.hidden = selectedSides.size === 0;
+  cookingSideFood.innerHTML = '';
+  cookingSidePlate.hidden = true;
   document.querySelector('#cooking-soup').style.setProperty('--cooking-broth', brothColors[broth]);
   const brothNames = { bone: '사골', mushroom: '버섯', mala: '마라' };
   document.querySelector('#cooking-flavor').textContent = selected.size > 0
@@ -557,7 +557,7 @@ document.querySelector('#order-button').addEventListener('click', () => {
   scene.classList.add('is-cooking');
   if (selected.size === 0) scene.classList.add('is-side-order');
   sceneStatus.textContent = selected.size > 0 ? '불 올리고 끓이는 중' : '사이드 메뉴 준비 중';
-  startCookingDisplay();
+  if (selected.size > 0) startCookingDisplay();
   cookTimer = window.setTimeout(() => {
     if (selected.size === 0 && selectedSides.size === 0) return;
     window.clearInterval(cookingCountdownTimer);
@@ -570,13 +570,15 @@ document.querySelector('#order-button').addEventListener('click', () => {
     scene.classList.add('is-ready');
     sceneStatus.textContent = '완성! 맛있게 드세요';
     showCompletion();
-  }, 9000);
+  }, selected.size > 0 ? 9000 : 1400);
   const brothNames = { bone: '사골', mushroom: '버섯', mala: '마라' };
   const ingredientTotal = [...selected.entries()].reduce((sum, [id, quantity]) => sum + ingredients.find((item) => item.id === id).price * quantity, 0);
   const sideTotal = [...selectedSides.entries()].reduce((sum, [id, quantity]) => sum + sideDishes.find((item) => item.id === id).price * quantity, 0);
   const orderName = selected.size > 0 ? `${brothNames[broth]} 육수 · ${spiceNames[spice]} 마라탕` : '사이드 메뉴';
   const sideNote = selectedSides.size > 0 ? ` · 사이드 ${selectedSides.size}종` : '';
-  showToast(`${orderName}${sideNote} 끓이는 중 · ${(ingredientTotal + sideTotal).toLocaleString()}원`);
+  showToast(selected.size > 0
+    ? `${orderName}${sideNote} 끓이는 중 · ${(ingredientTotal + sideTotal).toLocaleString()}원`
+    : `사이드 메뉴 준비 중 · ${(sideTotal).toLocaleString()}원`);
 });
 
 function enterShop() {
