@@ -1,0 +1,5 @@
+.bowl-rim{width:300px;height:192px}
+.cooking-scene.has-sides .bowl-rim{width:244px;height:166px}
+.completion-bowl{width:300px;height:192px}
+@media(max-width:650px){.bowl-rim{width:280px;height:180px}.cooking-scene.has-sides .bowl-rim{width:224px;height:158px}.completion-bowl{width:270px;height:178px}}
+@media(max-width:370px){.bowl-rim{width:260px;height:172px}.cooking-scene.has-sides .bowl-rim{width:210px;height:148px}.completion-bowl{width:255px;height:168px}}

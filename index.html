@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f2e9">
+  <title>마라 한 그릇 | 오늘의 마라탕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="malatang.css">
+  <link rel="stylesheet" href="malatang-food.css">
+  <link rel="stylesheet" href="malatang-animation.css">
+  <link rel="stylesheet" href="malatang-menu.css">
+  <link rel="stylesheet" href="malatang-finish.css">
+  <link rel="stylesheet" href="malatang-buffet.css">
+  <link rel="stylesheet" href="malatang-scoop.css">
+  <link rel="stylesheet" href="malatang-order.css">
+  <link rel="stylesheet" href="malatang-size.css">
+  <link rel="stylesheet" href="malatang-play.css">
+  <link rel="stylesheet" href="malatang-cook.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="마라 한 그릇 처음으로">
+        <span class="brand-seal" aria-hidden="true">麻</span>
+        <span><span class="brand-name">마라 한 그릇</span><span class="brand-caption">MALA TANG STUDIO · SEOUL</span></span>
+      </a>
+      <div class="open-status"><span></span> 오늘도 영업 중 <span class="status-divider">·</span> 재료 신선도 100%</div>
+      <a class="top-order" href="#my-bowl">내 그릇 <span id="header-count">0</span></a>
+    </header>
+
+    <section class="welcome" id="top">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span>오늘의 한 그릇</span> · 직접 담아 더 맛있게</p>
+        <h1>내가 고른 재료로,<br>오늘의 <em>마라탕</em></h1>
+        <p class="welcome-note">먹고 싶은 만큼 골라 담고, 내 입맛대로 끓여 보세요.</p>
+      </div>
+      <div class="chili-stilllife" aria-hidden="true"><span class="chili chili-one">🌶️</span><span class="chili chili-two">🌶</span><span class="stilllife-leaf">✳</span></div>
+      <div class="welcome-stamp"><span>自選</span><span>내 손으로</span><span>한 그릇</span></div>
+    </section>
+
+    <div class="shop-layout">
+      <section class="market" aria-labelledby="market-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / PICK YOUR INGREDIENTS</p><h2 id="market-title">재료통에서 골라 담기</h2></div>
+          <span class="weight-note"><span>⚖</span> 100g당 가격</span>
+        </div>
+        <section class="side-menu" aria-labelledby="side-title">
+          <div class="section-heading side-heading">
+            <div><p class="eyebrow">A LITTLE EXTRA</p><h2 id="side-title">사이드 한 접시 <span id="side-count">0</span></h2></div>
+            <span class="weight-note">따로 곁들여요</span>
+          </div>
+          <div class="side-grid" id="side-grid" aria-label="사이드 메뉴"></div>
+        </section>
+        <div class="category-tabs" role="group" aria-label="재료 종류">
+          <button class="category-tab is-active" type="button" data-category="all" aria-pressed="true">전체 <span id="ingredient-total">29</span></button>
+          <button class="category-tab" type="button" data-category="vegetable" aria-pressed="false">채소·버섯</button>
+          <button class="category-tab" type="button" data-category="meat" aria-pressed="false">고기</button>
+          <button class="category-tab" type="button" data-category="seafood" aria-pressed="false">해산물</button>
+          <button class="category-tab" type="button" data-category="noodle" aria-pressed="false">면·두부</button>
+        </div>
+        <div class="ingredient-grid" id="ingredient-grid" aria-label="마라탕 재료"></div>
+        <div class="market-note"><span class="note-icon">↗</span><span>한 번 담으면 2~3조각씩 들어가요. 재료는 최대 13개 <strong id="ingredient-capacity" aria-live="polite">0 / 13개</strong></span></div>
+      </section>
+
+      <aside class="kitchen" id="my-bowl" aria-label="나만의 마라탕 만들기">
+        <section class="bowl-card">
+          <div class="bowl-heading"><div><p class="eyebrow">02 / YOUR BOWL</p><h2>지금 내 그릇</h2></div><span class="live-tag"><i></i> 조리대</span></div>
+          <div class="cooking-scene" id="cooking-scene" data-broth="mala" data-spice="2">
+            <div class="scene-steam steam-one"></div><div class="scene-steam steam-two"></div><div class="scene-steam steam-three"></div>
+            <div class="burner-flames" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="stir-spoon" aria-hidden="true"></div>
+            <div class="bowl-shadow"></div>
+            <div class="bowl-rim">
+              <div class="bowl-soup" id="bowl-soup" aria-hidden="true"><div class="soup-oil oil-one"></div><div class="soup-oil oil-two"></div><div class="soup-oil oil-three"></div><div class="bowl-food" id="bowl-food"></div><div class="empty-bowl" id="empty-bowl">재료를 쏙<br>넣어 주세요</div></div>
+            </div>
+            <div class="side-plate" id="side-plate" hidden aria-label="선택한 사이드 접시"><div class="side-plate-food" id="side-plate-food"></div></div>
+            <div class="bowl-foot"></div>
+            <button class="stir-button" id="stir-button" type="button" aria-pressed="false"><span aria-hidden="true">↻</span> 저어주기</button>
+            <span class="scene-caption"><span id="scene-status">재료를 기다리는 중</span><i></i></span>
+          </div>
+          <div class="bowl-summary"><span>내가 담은 재료</span><strong><span id="ingredient-count">0</span><small>종류</small></strong></div>
+          <ul class="picked-list" id="picked-list" aria-label="담은 재료 목록"></ul>
+          <div class="bowl-total"><span>예상 금액</span><strong><span id="total-price">0</span><small>원</small></strong></div>
+        </section>
+
+        <section class="seasoning-card">
+          <div class="section-heading compact"><div><p class="eyebrow">03 / FIND YOUR FLAVOR</p><h2>내 입맛으로 끓이기</h2></div></div>
+          <fieldset class="choice-group broth-options">
+            <legend>육수 <span>국물 색이 바뀌어요</span></legend>
+            <div class="broth-buttons">
+              <button class="broth-choice" type="button" data-broth="bone" aria-pressed="false"><i class="broth-swatch bone-swatch"></i><span>사골</span></button>
+              <button class="broth-choice" type="button" data-broth="mushroom" aria-pressed="false"><i class="broth-swatch mushroom-swatch"></i><span>버섯</span></button>
+              <button class="broth-choice is-selected" type="button" data-broth="mala" aria-pressed="true"><i class="broth-swatch mala-swatch"></i><span>마라</span></button>
+            </div>
+          </fieldset>
+          <fieldset class="choice-group spice-options">
+            <legend>맵기 <span id="spice-caption">얼얼하게, 2단계</span></legend>
+            <div class="spice-buttons" role="group" aria-label="맵기 단계">
+              <button class="spice-choice" type="button" data-level="0" aria-label="0단계, 순한맛" aria-pressed="false"><span>🌶</span></button>
+              <button class="spice-choice" type="button" data-level="1" aria-label="1단계, 살짝 매콤" aria-pressed="false"><span>🌶</span></button>
+              <button class="spice-choice is-selected" type="button" data-level="2" aria-label="2단계, 얼얼하게" aria-pressed="true"><span>🌶</span></button>
+              <button class="spice-choice" type="button" data-level="3" aria-label="3단계, 화끈하게" aria-pressed="false"><span>🌶</span></button>
+              <button class="spice-choice" type="button" data-level="4" aria-label="4단계, 아주 맵게" aria-pressed="false"><span>🌶</span></button>
+            </div>
+            <div class="spice-labels"><span>순한맛</span><span>아주 맵게</span></div>
+          </fieldset>
+          <button class="cook-button" id="order-button" type="button"><span>이대로 끓여 주세요</span><span class="button-arrow">↗</span></button>
+          <button class="reset-button" id="reset-button" type="button">↺ 처음부터 다시 담기</button>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="page-footer"><span class="footer-mark">麻</span><span>마라 한 그릇</span><span class="footer-divider">·</span><span>오늘도 내 취향대로</span><span class="footer-right">직접 고른 한 그릇, 100% 내 스타일</span></footer>
+    <dialog class="completion-screen" id="completion-screen" aria-labelledby="completion-title">
+      <div class="completion-card">
+        <div class="completion-topline"><span>ORDER COMPLETE</span><button class="completion-close" id="completion-close" type="button" aria-label="완성 화면 닫기">×</button></div>
+        <h2 id="completion-title">내 취향 한 그릇,<br><em>완성!</em></h2>
+        <p class="completion-note" id="completion-note">맛있게 드세요!</p>
+        <div class="completion-plating">
+          <div class="completion-bowl"><div id="completion-bowl-food"></div></div>
+          <div class="completion-side-plate" id="completion-side-plate" hidden><div id="completion-side-food"></div></div>
+        </div>
+        <p class="completion-bite-count" id="completion-bite-count" aria-live="polite"></p>
+        <div class="completion-flavor" id="completion-flavor"></div>
+        <div class="completion-items" id="completion-items"></div>
+        <div class="completion-total"><span>총 주문 금액</span><strong><span id="completion-total">0</span><small>원</small></strong></div>
+        <div class="completion-actions"><button class="completion-reset" id="completion-reset" type="button">새로 담기</button><button class="completion-done" id="completion-done" type="button">한입 먹기</button></div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="malatang-art.js"></script>
+  <script src="malatang.js"></script>
+</body>
+</html>
